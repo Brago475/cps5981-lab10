@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: REQ-010: a student cannot read another student's ledger
+ok 1 - REQ-010: a student cannot read another student's ledger
+  ---
+  duration_ms: 50.904981
+  type: 'test'
+  ...
+# Subtest: REQ-010: a student can still read their own ledger
+ok 2 - REQ-010: a student can still read their own ledger
+  ---
+  duration_ms: 12.336032
+  type: 'test'
+  ...
+# Subtest: SR-AUTH-01: anonymous caller cannot read a ledger
+ok 3 - SR-AUTH-01: anonymous caller cannot read a ledger
+  ---
+  duration_ms: 47.393216
+  type: 'test'
+  ...
+# Subtest: REQ-007: search shows user text as encoded text, not HTML
+ok 4 - REQ-007: search shows user text as encoded text, not HTML
+  ---
+  duration_ms: 41.095113
+  type: 'test'
+  ...
+# Subtest: REQ-014: the registration parser rejects bad input without throwing
+ok 5 - REQ-014: the registration parser rejects bad input without throwing
+  ---
+  duration_ms: 1.12042
+  type: 'test'
+  ...
+# Subtest: REQ-014: a valid registration still parses
+ok 6 - REQ-014: a valid registration still parses
+  ---
+  duration_ms: 0.983557
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 205.231562

@@ -1,0 +1,22 @@
+[
+ {
+  "Description": "Detected a Generic API Key, potentially exposing access to various services and sensitive operations.",
+  "StartLine": 13,
+  "EndLine": 13,
+  "StartColumn": 8,
+  "EndColumn": 64,
+  "Match": "advising_api_key = \"REDACTED\"",
+  "Secret": "REDACTED",
+  "File": "app/server.js",
+  "SymlinkFile": "",
+  "Commit": "519cf2ff99db40e35f3f412f9c18d351f1b2373d",
+  "Entropy": 5.1143694,
+  "Author": "James Mardi",
+  "Email": "95704031+Brago475@users.noreply.github.com",
+  "Date": "2026-12-21T04:43:19Z",
+  "Message": "Initial commit",
+  "Tags": [],
+  "RuleID": "generic-api-key",
+  "Fingerprint": "519cf2ff99db40e35f3f412f9c18d351f1b2373d:app/server.js:generic-api-key:13"
+ }
+]
