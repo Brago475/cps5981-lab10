@@ -2,9 +2,9 @@
 
 | Field | Value |
 |---|---|
-| Policy version | 1.0.0 |
+| Policy version | 1.1.0 |
 | Owner (named person who can defend it) | James Mardi |
-| Last reviewed | 2026-12-20 |
+| Last reviewed | 2026-12-21 |
 | Override procedure | Only the owner may add an exception. Each exception names one exact finding (gitleaks fingerprint or GHSA ID), never a rule, and records the reason, the approver and an expiry no more than 60 days out. It is added in a pull request that changes this file and raises the policy version, so the change is reviewed and kept in history. An expired exception stops applying and the finding returns to its rule. |
 
 ## Rules
@@ -16,7 +16,7 @@ no rule blocks by default.
 
 ```json
 {
-  "policy_version": "1.0.0",
+  "policy_version": "1.1.0",
   "owner": "James Mardi",
   "rules": {
     "security_tests": { "fail": "block" },
@@ -25,7 +25,16 @@ no rule blocks by default.
     "sca":            { "critical": "block", "high": "block", "moderate": "warn", "low": "record", "info": "record" },
     "dast":           { "high": "block", "medium": "warn", "low": "record", "informational": "record" }
   },
-  "exceptions": []
+  "exceptions": [
+    {
+      "source": "secrets",
+      "id": "519cf2ff99db40e35f3f412f9c18d351f1b2373d:app/server.js:generic-api-key:13",
+      "decision": "record",
+      "reason": "Key removed from source and revoked; it remains only in commit 519cf2f of public history",
+      "approved_by": "James Mardi",
+      "expires": "2027-02-15"
+    }
+  ]
 }
 ```
 
@@ -47,5 +56,16 @@ no rule blocks by default.
 
 ## Findings that are real but do not block release
 
-None in version 1.0.0. The committed API key in `app/server.js` blocks until it is
-removed from the source and revoked.
+| Finding | Exact ID | Decision | Expires |
+|---|---|---|---|
+| Committed API key (gitleaks generic-api-key) | `519cf2ff99db40e35f3f412f9c18d351f1b2373d:app/server.js:generic-api-key:13` | record | 2027-02-15 |
+
+The advising API key was committed in `app/server.js` line 13 in commit 519cf2f.
+It was removed from the source in policy 1.1.0's pull request and is now read from
+the `ADVISING_API_KEY` environment variable. The key was treated as compromised and
+revoked, so it no longer grants access. (In this lab the key is a fictional value
+with no provider; revocation is recorded as the required step.) The finding stays
+because git history keeps the old commit, and rewriting public history would not
+un-publish a key that has already been exposed. Secrets still block: this exception
+names only this one leak by fingerprint, so any new key in any commit blocks the
+build. It expires on 2027-02-15, when the owner reviews it again.
